@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - ShortMCQS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; text-decoration: none; list-style: none; }
+        body { background-color: #f0f2f5; display: flex; min-height: 100vh; }
+        .sidebar { width: 250px; background: #fff; padding: 20px; position: fixed; height: 100%; top: 0; left: 0; z-index: 100; }
+        .sidebar h2 { color: #5c5cff; text-align: center; margin-bottom: 40px; }
+        .sidebar ul li { margin-bottom: 15px; }
+        .sidebar ul li a { display: block; padding: 12px 15px; color: #555; border-radius: 10px; transition: 0.3s; }
+        .sidebar ul li a:hover, .sidebar ul li a.active { background-color: #5c5cff; color: white; }
+        .sidebar ul li a i { margin-right: 10px; width: 20px; }
+        .main-content { margin-left: 250px; width: calc(100% - 250px); padding: 30px; }
+        .grid-container { display: flex; flex-wrap: wrap; gap: 25px; justify-content: center; }
+        
+        /* SEARCH BOX */
+        .search-container { text-align: center; margin-bottom: 30px; }
+        .search-input { width: 100%; max-width: 500px; padding: 15px; border: 2px solid #5c5cff; border-radius: 50px; outline: none; font-size: 16px; transition: 0.3s; box-shadow: 0 5px 15px rgba(92, 92, 255, 0.1); }
+        .search-input:focus { box-shadow: 0 5px 20px rgba(92, 92, 255, 0.3); transform: scale(1.01); }
+
+        /* CARD DESIGN */
+        .card { background: #fff; width: 220px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: 0.3s; display: flex; flex-direction: column; overflow: hidden; margin-bottom: 20px; color: #333; }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); cursor: pointer; }
+        .card-body { padding: 25px; text-align: center; flex-grow: 1; }
+        .card-img { width: 150px; height: 150px; object-fit: contain; margin-bottom: 20px; display: block; margin-left: auto; margin-right: auto; }
+        .card h3 { font-size: 16px; color: #444; margin-bottom: 5px; }
+        .dotted { border-bottom: 2px dotted #eee; margin: 10px auto; width: 40px; }
+        .card-btn { background: #5c5cff; color: white; text-align: center; padding: 12px; font-weight: 500; transition: 0.3s; }
+        .card:hover .card-btn { background: #4a4ae0; }
+    </style>
+</head>
+<body>
+    <nav class="sidebar">
+        <h2>ShortMCQS</h2>
+        <ul>
+            <!-- Active: Dashboard -->
+            <li><a href="#" class="active"><i class="fa-solid fa-home"></i> <span>Dashboard</span></a></li>
+            <li><a href="categories.html"><i class="fa-solid fa-layer-group"></i> <span>All Categories</span></a></li>
+            <li><a href="courses.html"><i class="fa-solid fa-book"></i> <span>Courses</span></a></li>
+            <li><a href="students.html"><i class="fa-solid fa-users"></i> <span>Students</span></a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <!-- Live Search Box -->
+        <div class="search-container">
+            <input type="text" id="cardSearch" class="search-input" placeholder="Search tools..." onkeyup="filterCards()" onkeydown="openVisibleCard(event)">
+        </div>
+
+        <h2 style="margin-bottom: 20px; color: #333; text-align: center;">Dashboard</h2>
+        
+        <div class="grid-container">
+            
+            <a href="https://microsoftacademy.github.io/30-Pro-Level-Photos/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/1829/1829586.png" class="card-img">
+                    <h3>30 Pics on A4 Sheet</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+ 
+            <a href="https://microsoftacademy.github.io/One-Pilot-6-Pro-Photos/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/3845/3845723.png" class="card-img">
+                    <h3>6 Pics on 4*6 sheet</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+
+            <a href="https://microsoftacademy.github.io/-8-Pro-Level-Photos/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/5175/5175601.png" class="card-img">
+                    <h3>8 Pics on 4*6 sheet</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+
+            <a href="https://microsoftacademy.github.io/One-Pilot-Documents-locker-Pro-Advanced-Security-/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/1384/1384583.png" class="card-img">
+                    <h3>Document Locker</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+
+            <a href="https://microsoftacademy.github.io/One-Pilot-PDF-to-Image-Pro-Level/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/4649/4649604.png" class="card-img">
+                    <h3>PDF to Image</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+
+            <a href="https://microsoftacademy.github.io/Image-to-PDF/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/16064/16064382.png" class="card-img">
+                  
+                    <h3>Image to PDF</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+  <a href="https://microsoftacademy.github.io/Merge-PDF/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/18232/18232191.png" class="card-img">
+                  
+                    <h3>Merge PDF</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+            <a href="https://microsoftacademy.github.io/del-pdf-pages/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/11991/11991682.png" class="card-img">
+                  
+                    <h3>Delete PDF Pages</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+            <a href="https://microsoftacademy.github.io/Split-PDF/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/1440/1440723.png" class="card-img">
+                  
+                    <h3>Split PDF Pages</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+            <a href="https://microsoftacademy.github.io/PDF-Watermark//" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/5262/5262036.png" class="card-img">
+                  
+                    <h3>PDF Watermark</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+            <a href="https://pdfnoob.com/compress-pdf-to-20kb" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/2779/2779775.png" class="card-img">
+                  
+                    <h3>PDF Compress</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+            <a href="https://microsoftacademy.github.io/Pro-Compress/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/1634/1634145.png" class="card-img">
+                  
+                    <h3>Image Compress</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+            <a href="https://microsoftacademy.github.io/One-Pilot-Blur-Image/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/7556/7556061.png" class="card-img">
+                  
+                    <h3>Photo Blur</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+            <a href="https://microsoftacademy.github.io/Image-Transparency/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/1355/1355248.png" class="card-img">
+                  
+                    <h3>Image Transparency</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+            <a href="https://microsoftacademy.github.io/Image-Cropper/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/14107/14107625.png" class="card-img">
+                  
+                    <h3>Image Cropper</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+            <a href="https://microsoftacademy.github.io/WhatsApp-NIC-Front-Back-/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://www.nadra.gov.pk/images/pak_id/snic.png" class="card-img">
+                  
+                    <h3>WhatsApp NIC</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+            <a href="https://microsoftacademy.github.io/Qr-Code//" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/14021/14021433.png" class="card-img">
+                  
+                    <h3>QR Code</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+            <a href="https://microsoftacademy.github.io/My-Filter-Studio/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/2496/2496846.png" class="card-img">
+                  
+                    <h3>Image Studio</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+            
+           <a href="https://microsoftacademy.github.io/Job-Studio/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/2129/2129110.png" class="card-img">
+                  
+                    <h3>Job Studio</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+          
+            <a href="https://microsoftacademy.github.io/One-Pilot-Secret-Message-Pro/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/3621/3621438.png" class="card-img">
+                  
+                    <h3>Secret Message</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+            <a href="https://microsoftacademy.github.io/One-Pilot-Image-Converter/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/684/684930.png" class="card-img">
+                  
+                    <h3>Image Resizer</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+            <a href="https://microsoftacademy.github.io/PDF-Page-Number/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/12200/12200221.png" class="card-img">
+                  
+                    <h3>PDF Page Number</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+            <a href="https://microsoftacademy.github.io/One-Pilot-Age-Analytics/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/10938/10938048.png">
+                  
+                    <h3>Age Checker</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+            <a href="https://microsoftacademy.github.io/EMI-Loan-Calculator-PKR-/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/9172/9172420.png" class="card-img">
+                  
+                    <h3>Loan Calculator</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+            <a href="https://microsoftacademy.github.io/Fancy-Name-Generator/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/609/609083.png" class="card-img">
+                  
+                    <h3>Fancy Name Generator</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+            <a href="https://microsoftacademy.github.io/Number-to-Word/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/709/709337.png" class="card-img">
+                  
+                    <h3>Number to Words</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+            <a href="https://microsoftacademy.github.io/YouTube-Thumbnail-Generator/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/238/238788.png" class="card-img">
+                  
+                    <h3>YouTube Thumbnail Generator</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+            <a href="https://microsoftacademy.github.io/YouTube-Tags-Generator/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/347/347674.png" class="card-img">
+                  
+                    <h3>YouTube Tags Generator</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+            <a href="#https://microsoftacademy.github.io/Image-to-Sketch/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/2013/2013485.png" class="card-img">
+                  
+                    <h3>Image to Sketch</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+            <a href="https://microsoftacademy.github.io/Dummy-Text-Generator/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/2476/2476980.png" class="card-img">
+                  
+                    <h3>Dummy Text Generator</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+            <a href="https://microsoftacademy.github.io/BMI-Calculator-Pro/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/9786/9786083.png" class="card-img">
+                  
+                    <h3>BMI Calculator</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+            <a href="https://microsoftacademy.github.io/Barcode-Generator/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/16192/16192073.png" class="card-img">
+                  
+                    <h3>Bar Code Generator</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+            <a href="https://microsoftacademy.github.io/Grayscale-Image/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/10097/10097500.png" class="card-img">
+                  
+                    <h3>Grayscale Image</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+            <a href="https://microsoftacademy.github.io/Password-Generator/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/3039/3039427.png" class="card-img">
+                  
+                    <h3>Password Generator</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+            <a href="https://microsoftacademy.github.io/Text-on-Image/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/14731/14731212.png" class="card-img">
+                  
+                    <h3>Text on Image</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+            <a href="https://microsoftacademy.github.io/Text-Master/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/2190/2190552.png" class="card-img">
+                  
+                    <h3>Text Master</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+            <a href="https://microsoftacademy.github.io/Internet-Speed-Checker/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/17731/17731958.png" class="card-img">
+                  
+                    <h3>Internet Speed Checker</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+            <a href="https://microsoftacademy.github.io/Image-Round-Corner/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/6770/6770638.png" class="card-img">
+                  
+                    <h3>Image Round Corner</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+            <a href="https://www.pixelcut.ai/ai-image-editor?tool=upscale" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/17337/17337123.png" class="card-img">
+                  
+                    <h3>Image Upscaler</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+            <a href="https://microsoftacademy.github.io/Text-to-speech/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/512/10775/10775666.png" class="card-img">
+                  
+                    <h3>Text to Speech</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+            <a href="https://microsoftacademy.github.io/PDF-Cropper/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbTXEoYzPbb8rSe5TuiqA55eMKt9btGQKUSQ&s.png" class="card-img">
+                  
+                    <h3>PDF Cropper</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+            </a>
+            <a href="https://microsoftacademy.github.io/One-Pilot-Time-Tracker/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/11287/11287355.png" class="card-img">
+                  
+                    <h3>Time Tracker</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+            </a>
+            <a href="https://microsoftacademy.github.io/PDF-Studio/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/15713/15713436.png" class="card-img">
+                  
+                    <h3>PDF Studio</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+    </a>
+            <a href="https://microsoftacademy.github.io/Rearrange-PDF-Pages/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/15283/15283910.png" class="card-img">
+                  
+                    <h3>Rearrange PDF Pages</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>        
+    </a>
+            <a href="https://tools.pdf24.org/en/lock-pdf" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/10473/10473528.png" class="card-img">
+                  
+                    <h3>Lock PDF</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+    </a>
+            <a href="https://tools.pdf24.org/en/unlock-pdf" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/6360/6360268.png" class="card-img">
+                  
+                    <h3>Unlock PDF</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+    </a>
+            <a href="https://www.ilovepdf.com/pdf_to_word" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/16168/16168674.png" class="card-img">
+                  
+                    <h3>PDF to Word</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+    </a>
+            <a href="https://www.ilovepdf.com/word_to_pdf" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/732/732226.png" class="card-img">
+                  
+                    <h3>Word to PDF</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+    </a>
+            <a href="https://www.ilovepdf.com/pdf_to_excel" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/11570/11570229.png" class="card-img">
+                  
+                    <h3>PDF to Excel</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+    </a>
+            <a href="https://www.ilovepdf.com/excel_to_pdf" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/15465/15465638.png" class="card-img">
+                  
+                    <h3>Excel to PDF</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+    </a>
+            <a href="https://www.ilovepdf.com/pdf_to_powerpoint" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/15266/15266827.png" class="card-img">
+                  
+                    <h3>PDF to PowerPoint</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+    </a>
+            <a href="https://www.ilovepdf.com/powerpoint_to_pdf" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/732/732224.png" class="card-img">
+                  
+                    <h3>PowerPoint to PDF</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+    </a>
+            <a href="https://www.ilovepdf.com/edit-pdf" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/4698/4698471.png" class="card-img">
+                  
+                    <h3>PDF Editor</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+    </a>
+            <a href="https://www.remove.bg/" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/128/13609/13609481.png" class="card-img">
+                  
+                    <h3>Remove Background</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+   
+          
+          
+          
+    </main>
+
+    <!-- LIVE FILTER & ENTER SCRIPT -->
+    <script>
+        function filterCards() {
+            let input = document.getElementById("cardSearch").value.toLowerCase();
+            let cards = document.querySelectorAll(".card");
+            
+            cards.forEach(card => {
+                let title = card.querySelector("h3").innerText.toLowerCase();
+                if (title.includes(input)) { card.style.display = ""; } else { card.style.display = "none"; }
+            });
+        }
+
+        function openVisibleCard(event) {
+            if (event.key === "Enter") {
+                let cards = document.querySelectorAll(".card");
+                for (let i = 0; i < cards.length; i++) {
+                    if (cards[i].style.display !== "none") {
+                        let link = cards[i].getAttribute("href");
+                        window.open(link, "_blank");
+                        break;
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>

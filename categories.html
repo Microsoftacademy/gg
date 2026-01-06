@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories - ShortMCQS</title>
+    <!-- Same CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; text-decoration: none; list-style: none; }
+        body { background-color: #f0f2f5; display: flex; min-height: 100vh; }
+        .sidebar { width: 250px; background: #fff; padding: 20px; position: fixed; height: 100%; top: 0; left: 0; z-index: 100; }
+        .sidebar h2 { color: #5c5cff; text-align: center; margin-bottom: 40px; }
+        .sidebar ul li { margin-bottom: 15px; }
+        .sidebar ul li a { display: block; padding: 12px 15px; color: #555; border-radius: 10px; transition: 0.3s; }
+        .sidebar ul li a:hover, .sidebar ul li a.active { background-color: #5c5cff; color: white; }
+        .sidebar ul li a i { margin-right: 10px; width: 20px; }
+        .main-content { margin-left: 250px; width: calc(100% - 250px); padding: 30px; }
+        .grid-container { display: flex; flex-wrap: wrap; gap: 25px; justify-content: center; }
+        .search-container { text-align: center; margin-bottom: 30px; }
+        .search-input { width: 100%; max-width: 500px; padding: 15px; border: 2px solid #5c5cff; border-radius: 50px; outline: none; font-size: 16px; transition: 0.3s; box-shadow: 0 5px 15px rgba(92, 92, 255, 0.1); }
+        .search-input:focus { box-shadow: 0 5px 20px rgba(92, 92, 255, 0.3); transform: scale(1.01); }
+        .card { background: #fff; width: 220px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: 0.3s; display: flex; flex-direction: column; overflow: hidden; margin-bottom: 20px; color: #333; }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); cursor: pointer; }
+        .card-body { padding: 25px; text-align: center; flex-grow: 1; }
+        .card-img { width: 150px; height: 150px; object-fit: contain; margin-bottom: 20px; display: block; margin-left: auto; margin-right: auto; }
+        .card h3 { font-size: 16px; color: #444; margin-bottom: 5px; }
+        .dotted { border-bottom: 2px dotted #eee; margin: 10px auto; width: 40px; }
+        .card-btn { background: #5c5cff; color: white; text-align: center; padding: 12px; font-weight: 500; transition: 0.3s; }
+        .card:hover .card-btn { background: #4a4ae0; }
+    </style>
+</head>
+<body>
+    <nav class="sidebar">
+        <h2>ShortMCQS</h2>
+        <ul>
+            <!-- Active: Categories -->
+            <li><a href="index.html"><i class="fa-solid fa-home"></i> <span>Dashboard</span></a></li>
+            <li><a href="#" class="active"><i class="fa-solid fa-layer-group"></i> <span>All Categories</span></a></li>
+            <li><a href="courses.html"><i class="fa-solid fa-book"></i> <span>Courses</span></a></li>
+            <li><a href="students.html"><i class="fa-solid fa-users"></i> <span>Students</span></a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="search-container">
+            <input type="text" id="cardSearch" class="search-input" placeholder="Search categories..." onkeyup="filterCards()" onkeydown="openVisibleCard(event)">
+        </div>
+
+        <h2 style="margin-bottom: 20px; color: #333; text-align: center;">All Categories</h2>
+        
+        <div class="grid-container">
+            <a href="https://example.com/medical" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/512/888/888879.png" class="card-img">
+                    <h3>Medical MCQs</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+
+            <a href="https://example.com/engineering" target="_blank" class="card">
+                <div class="card-body">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2103/2103633.png" class="card-img">
+                    <h3>Engineering</h3>
+                    <div class="dotted"></div>
+                </div>
+                <div class="card-btn">Click here <i class="fa-solid fa-bell"></i></div>
+            </a>
+        </div>
+    </main>
+
+    <script>
+        function filterCards() {
+            let input = document.getElementById("cardSearch").value.toLowerCase();
+            let cards = document.querySelectorAll(".card");
+            cards.forEach(card => {
+                let title = card.querySelector("h3").innerText.toLowerCase();
+                if (title.includes(input)) { card.style.display = ""; } else { card.style.display = "none"; }
+            });
+        }
+
+        function openVisibleCard(event) {
+            if (event.key === "Enter") {
+                let cards = document.querySelectorAll(".card");
+                for (let i = 0; i < cards.length; i++) {
+                    if (cards[i].style.display !== "none") {
+                        let link = cards[i].getAttribute("href");
+                        window.open(link, "_blank");
+                        break;
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>
